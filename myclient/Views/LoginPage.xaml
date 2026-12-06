@@ -1,0 +1,96 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage
+    xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+    xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+    xmlns:vm="clr-namespace:myclient.ViewModels"
+    xmlns:buttons="clr-namespace:Syncfusion.Maui.Toolkit.Buttons;assembly=Syncfusion.Maui.Toolkit"
+    xmlns:inputLayout="clr-namespace:Syncfusion.Maui.Toolkit.TextInputLayout;assembly=Syncfusion.Maui.Toolkit"
+    x:Class="myclient.Views.LoginPage"
+    x:DataType="vm:LoginViewModel"
+    Title="{Binding Title}">
+
+    <ScrollView>
+        <Grid
+            Padding="32"
+            RowDefinitions="*,Auto,*">
+
+            <VerticalStackLayout
+                Grid.Row="1"
+                Spacing="18"
+                HorizontalOptions="Center"
+                MaximumWidthRequest="420">
+
+                <Label
+                    Text="Smart WMS"
+                    FontSize="38"
+                    FontAttributes="Bold"
+                    HorizontalTextAlignment="Center" />
+
+                <Label
+                    Text="欢迎回来，请登录您的账户"
+                    FontSize="18"
+                    HorizontalTextAlignment="Center"
+                    TextColor="{AppThemeBinding Light=#555555, Dark=#CCCCCC}"
+                    Margin="0,0,0,16" />
+
+                <inputLayout:SfTextInputLayout
+                    Hint="用户名"
+                    ContainerType="Outlined"
+                    EnableHintAnimation="False">
+                    <Entry
+                        Text="{Binding UserName}"
+                        ReturnType="Next" />
+                </inputLayout:SfTextInputLayout>
+
+                <inputLayout:SfTextInputLayout
+                    Hint="密码"
+                    ContainerType="Outlined"
+                    EnableHintAnimation="False">
+                    <Entry
+                        Text="{Binding Password}"
+                        IsPassword="True"
+                        ReturnType="Done"
+                        ReturnCommand="{Binding LoginCommand}" />
+                </inputLayout:SfTextInputLayout>
+                <Label
+                    Text="{Binding SuccessMessage}"
+                    IsVisible="{Binding HasSuccess}"
+                    TextColor="#107C10"
+                    HorizontalTextAlignment="Center" />
+                <Label
+                    Text="{Binding ErrorMessage}"
+                    IsVisible="{Binding HasError}"
+                    TextColor="#D13438"
+                    HorizontalTextAlignment="Center" />
+
+                <buttons:SfButton
+                    Text="登录"
+                    Command="{Binding LoginCommand}"
+                    HeightRequest="48"
+                    FontSize="16"
+                    Background="{StaticResource Primary}"
+                    TextColor="White"
+                    CornerRadius="8" />
+
+                <ActivityIndicator
+                    IsVisible="{Binding IsBusy}"
+                    IsRunning="{Binding IsBusy}"
+                    HorizontalOptions="Center" />
+
+                <buttons:SfButton
+                    Text="还没有账户？立即注册"
+                    Command="{Binding NavigateToRegisterCommand}"
+                    HeightRequest="44"
+                    Background="Transparent"
+                    TextColor="{StaticResource Primary}" />
+
+                <buttons:SfButton
+                    Text="返回"
+                    Command="{Binding GoBackCommand}"
+                    HeightRequest="44"
+                    Background="Transparent"
+                    TextColor="{StaticResource Gray500}" />
+            </VerticalStackLayout>
+        </Grid>
+    </ScrollView>
+</ContentPage>
