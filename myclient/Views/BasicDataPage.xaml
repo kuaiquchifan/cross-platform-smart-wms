@@ -1,0 +1,568 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentView
+    xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+    xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+    xmlns:vm="clr-namespace:myclient.ViewModels"
+    x:Class="myclient.Views.BasicDataPage"
+    x:DataType="vm:BasicDataViewModel">
+
+    <ScrollView>
+        <VerticalStackLayout
+            Padding="24"
+            Spacing="22">
+
+            <!-- 页面标题 -->
+            <Grid
+                ColumnDefinitions="*,Auto"
+                ColumnSpacing="16">
+
+                <VerticalStackLayout Spacing="4">
+                    <Label
+                        Text="基础资料"
+                        FontSize="28"
+                        FontAttributes="Bold" />
+
+                    <Label
+                        Text="仓储资源、库位、物料、供应商及客户资料总览"
+                        TextColor="{StaticResource Gray500}" />
+                </VerticalStackLayout>
+
+                <HorizontalStackLayout
+                    Grid.Column="1"
+                    Spacing="10"
+                    VerticalOptions="Center">
+
+                    <ActivityIndicator
+                        IsVisible="{Binding IsBusy}"
+                        IsRunning="{Binding IsBusy}" />
+
+                    <Label
+                        Text="{Binding StatusMessage}"
+                        TextColor="{StaticResource Gray500}"
+                        VerticalTextAlignment="Center" />
+
+                    <Button
+                        Text="刷新数据"
+                        Command="{Binding RefreshCommand}"
+                        HeightRequest="42" />
+                </HorizontalStackLayout>
+            </Grid>
+
+            <!-- 顶部统计卡片 -->
+            <Grid
+                ColumnDefinitions="*,*,*,*"
+                RowDefinitions="Auto,Auto"
+                ColumnSpacing="14"
+                RowSpacing="14">
+
+                <Border
+                    Padding="18"
+                    BackgroundColor="{AppThemeBinding Light=White, Dark=#202020}">
+                    <VerticalStackLayout Spacing="7">
+                        <Label
+                            Text="仓库管理"
+                            TextColor="{StaticResource Gray500}" />
+                        <Label
+                            Text="{Binding WarehouseCount}"
+                            FontSize="28"
+                            FontAttributes="Bold"
+                            TextColor="#1976D2" />
+                        <Label
+                            Text="已配置仓库"
+                            FontSize="12"
+                            TextColor="{StaticResource Gray500}" />
+                    </VerticalStackLayout>
+                </Border>
+
+                <Border
+                    Grid.Column="1"
+                    Padding="18"
+                    BackgroundColor="{AppThemeBinding Light=White, Dark=#202020}">
+                    <VerticalStackLayout Spacing="7">
+                        <Label
+                            Text="库区管理"
+                            TextColor="{StaticResource Gray500}" />
+                        <Label
+                            Text="{Binding ZoneCount}"
+                            FontSize="28"
+                            FontAttributes="Bold"
+                            TextColor="#2E7D32" />
+                        <Label
+                            Text="仓库功能分区"
+                            FontSize="12"
+                            TextColor="{StaticResource Gray500}" />
+                    </VerticalStackLayout>
+                </Border>
+
+                <Border
+                    Grid.Column="2"
+                    Padding="18"
+                    BackgroundColor="{AppThemeBinding Light=White, Dark=#202020}">
+                    <VerticalStackLayout Spacing="7">
+                        <Label
+                            Text="货架管理"
+                            TextColor="{StaticResource Gray500}" />
+                        <Label
+                            Text="{Binding ShelfCount}"
+                            FontSize="28"
+                            FontAttributes="Bold"
+                            TextColor="#EF6C00" />
+                        <Label
+                            Text="已配置货架"
+                            FontSize="12"
+                            TextColor="{StaticResource Gray500}" />
+                    </VerticalStackLayout>
+                </Border>
+
+                <Border
+                    Grid.Column="3"
+                    Padding="18"
+                    BackgroundColor="{AppThemeBinding Light=White, Dark=#202020}">
+                    <VerticalStackLayout Spacing="7">
+                        <Label
+                            Text="库位管理"
+                            TextColor="{StaticResource Gray500}" />
+                        <Label
+                            Text="{Binding LocationCount}"
+                            FontSize="28"
+                            FontAttributes="Bold"
+                            TextColor="#6D5BD0" />
+                        <Label
+                            Text="仓库总库位"
+                            FontSize="12"
+                            TextColor="{StaticResource Gray500}" />
+                    </VerticalStackLayout>
+                </Border>
+
+                <Border
+                    Grid.Row="1"
+                    Padding="18"
+                    BackgroundColor="{AppThemeBinding Light=White, Dark=#202020}">
+                    <VerticalStackLayout Spacing="7">
+                        <Label
+                            Text="库位可视化"
+                            TextColor="{StaticResource Gray500}" />
+                        <Label
+                            Text="{Binding LocationUsagePercent, StringFormat='{0:F1}%'}"
+                            FontSize="28"
+                            FontAttributes="Bold"
+                            TextColor="#0097A7" />
+                        <Label
+                            Text="当前库位使用率"
+                            FontSize="12"
+                            TextColor="{StaticResource Gray500}" />
+                    </VerticalStackLayout>
+                </Border>
+
+                <Border
+                    Grid.Row="1"
+                    Grid.Column="1"
+                    Padding="18"
+                    BackgroundColor="{AppThemeBinding Light=White, Dark=#202020}">
+                    <VerticalStackLayout Spacing="7">
+                        <Label
+                            Text="物料档案"
+                            TextColor="{StaticResource Gray500}" />
+                        <Label
+                            Text="{Binding MaterialCount}"
+                            FontSize="28"
+                            FontAttributes="Bold"
+                            TextColor="#00897B" />
+                        <Label
+                            Text="有效物料档案"
+                            FontSize="12"
+                            TextColor="{StaticResource Gray500}" />
+                    </VerticalStackLayout>
+                </Border>
+
+                <Border
+                    Grid.Row="1"
+                    Grid.Column="2"
+                    Padding="18"
+                    BackgroundColor="{AppThemeBinding Light=White, Dark=#202020}">
+                    <VerticalStackLayout Spacing="7">
+                        <Label
+                            Text="供应商"
+                            TextColor="{StaticResource Gray500}" />
+                        <Label
+                            Text="{Binding SupplierCount}"
+                            FontSize="28"
+                            FontAttributes="Bold"
+                            TextColor="#F57C00" />
+                        <Label
+                            Text="有效供应商"
+                            FontSize="12"
+                            TextColor="{StaticResource Gray500}" />
+                    </VerticalStackLayout>
+                </Border>
+
+                <Border
+                    Grid.Row="1"
+                    Grid.Column="3"
+                    Padding="18"
+                    BackgroundColor="{AppThemeBinding Light=White, Dark=#202020}">
+                    <VerticalStackLayout Spacing="7">
+                        <Label
+                            Text="客户"
+                            TextColor="{StaticResource Gray500}" />
+                        <Label
+                            Text="{Binding CustomerCount}"
+                            FontSize="28"
+                            FontAttributes="Bold"
+                            TextColor="#D13438" />
+                        <Label
+                            Text="有效客户档案"
+                            FontSize="12"
+                            TextColor="{StaticResource Gray500}" />
+                    </VerticalStackLayout>
+                </Border>
+            </Grid>
+
+            <!-- 库位使用情况和图例 -->
+            <Grid
+                ColumnDefinitions="1.4*,*"
+                ColumnSpacing="16">
+
+                <Border Padding="20">
+                    <VerticalStackLayout Spacing="18">
+                        <Grid ColumnDefinitions="*,Auto">
+                            <Label
+                                Text="各仓库库位使用情况"
+                                FontSize="18"
+                                FontAttributes="Bold" />
+
+                            <Label
+                                Grid.Column="1"
+                                Text="{Binding LocationUsagePercent, StringFormat='总使用率：{0:F1}%'}"
+                                TextColor="#1976D2"
+                                FontAttributes="Bold" />
+                        </Grid>
+
+                        <CollectionView
+                            ItemsSource="{Binding LocationOverviews}"
+                            SelectionMode="None">
+
+                            <CollectionView.Header>
+                                <Grid
+                                    ColumnDefinitions="1.1*,1.2*,70,70,70,*"
+                                    Padding="0,0,0,8">
+
+                                    <Label
+                                        Text="仓库"
+                                        FontSize="12"
+                                        FontAttributes="Bold"
+                                        TextColor="{StaticResource Gray500}" />
+
+                                    <Label
+                                        Grid.Column="1"
+                                        Text="库区"
+                                        FontSize="12"
+                                        FontAttributes="Bold"
+                                        TextColor="{StaticResource Gray500}" />
+
+                                    <Label
+                                        Grid.Column="2"
+                                        Text="总库位"
+                                        FontSize="12"
+                                        FontAttributes="Bold"
+                                        TextColor="{StaticResource Gray500}"
+                                        HorizontalTextAlignment="End" />
+
+                                    <Label
+                                        Grid.Column="3"
+                                        Text="已使用"
+                                        FontSize="12"
+                                        FontAttributes="Bold"
+                                        TextColor="{StaticResource Gray500}"
+                                        HorizontalTextAlignment="End" />
+
+                                    <Label
+                                        Grid.Column="4"
+                                        Text="空闲"
+                                        FontSize="12"
+                                        FontAttributes="Bold"
+                                        TextColor="{StaticResource Gray500}"
+                                        HorizontalTextAlignment="End" />
+
+                                    <Label
+                                        Grid.Column="5"
+                                        Text="使用率"
+                                        FontSize="12"
+                                        FontAttributes="Bold"
+                                        TextColor="{StaticResource Gray500}" />
+                                </Grid>
+                            </CollectionView.Header>
+
+                            <CollectionView.ItemTemplate>
+                                <DataTemplate x:DataType="vm:LocationOverviewItem">
+                                    <Grid
+                                        ColumnDefinitions="1.1*,1.2*,70,70,70,*"
+                                        Padding="0,10"
+                                        ColumnSpacing="12">
+
+                                        <Label
+                                            Text="{Binding Warehouse}"
+                                            VerticalTextAlignment="Center" />
+
+                                        <Label
+                                            Grid.Column="1"
+                                            Text="{Binding Zone}"
+                                            VerticalTextAlignment="Center" />
+
+                                        <Label
+                                            Grid.Column="2"
+                                            Text="{Binding TotalCount}"
+                                            HorizontalTextAlignment="End"
+                                            VerticalTextAlignment="Center" />
+
+                                        <Label
+                                            Grid.Column="3"
+                                            Text="{Binding UsedCount}"
+                                            HorizontalTextAlignment="End"
+                                            VerticalTextAlignment="Center" />
+
+                                        <Label
+                                            Grid.Column="4"
+                                            Text="{Binding AvailableCount}"
+                                            TextColor="#2E7D32"
+                                            HorizontalTextAlignment="End"
+                                            VerticalTextAlignment="Center" />
+
+                                        <Grid
+                                            Grid.Column="5"
+                                            ColumnDefinitions="*,Auto"
+                                            ColumnSpacing="8"
+                                            VerticalOptions="Center">
+
+                                            <ProgressBar
+                                                Progress="{Binding UsageProgress}"
+                                                ProgressColor="#1976D2"
+                                                HeightRequest="10"
+                                                VerticalOptions="Center" />
+
+                                            <Label
+                                                Grid.Column="1"
+                                                Text="{Binding UsagePercent, StringFormat='{0:F0}%'}"
+                                                FontSize="11"
+                                                VerticalTextAlignment="Center" />
+                                        </Grid>
+                                    </Grid>
+                                </DataTemplate>
+                            </CollectionView.ItemTemplate>
+                        </CollectionView>
+                    </VerticalStackLayout>
+                </Border>
+
+                <Border
+                    Grid.Column="1"
+                    Padding="20">
+
+                    <VerticalStackLayout Spacing="18">
+                        <Label
+                            Text="库位状态图例"
+                            FontSize="18"
+                            FontAttributes="Bold" />
+
+                        <!-- 库位可视化方块 -->
+                        <FlexLayout
+                            Direction="Row"
+                            Wrap="Wrap"
+                            JustifyContent="Start"
+                            AlignItems="Start">
+
+                            <BoxView WidthRequest="42" HeightRequest="42" Margin="4" CornerRadius="6" Color="#D13438" />
+                            <BoxView WidthRequest="42" HeightRequest="42" Margin="4" CornerRadius="6" Color="#1976D2" />
+                            <BoxView WidthRequest="42" HeightRequest="42" Margin="4" CornerRadius="6" Color="#1976D2" />
+                            <BoxView WidthRequest="42" HeightRequest="42" Margin="4" CornerRadius="6" Color="#F9A825" />
+                            <BoxView WidthRequest="42" HeightRequest="42" Margin="4" CornerRadius="6" Color="#2E7D32" />
+
+                            <BoxView WidthRequest="42" HeightRequest="42" Margin="4" CornerRadius="6" Color="#F9A825" />
+                            <BoxView WidthRequest="42" HeightRequest="42" Margin="4" CornerRadius="6" Color="#1976D2" />
+                            <BoxView WidthRequest="42" HeightRequest="42" Margin="4" CornerRadius="6" Color="#2E7D32" />
+                            <BoxView WidthRequest="42" HeightRequest="42" Margin="4" CornerRadius="6" Color="#2E7D32" />
+                            <BoxView WidthRequest="42" HeightRequest="42" Margin="4" CornerRadius="6" Color="#D13438" />
+
+                            <BoxView WidthRequest="42" HeightRequest="42" Margin="4" CornerRadius="6" Color="#1976D2" />
+                            <BoxView WidthRequest="42" HeightRequest="42" Margin="4" CornerRadius="6" Color="#1976D2" />
+                            <BoxView WidthRequest="42" HeightRequest="42" Margin="4" CornerRadius="6" Color="#F9A825" />
+                            <BoxView WidthRequest="42" HeightRequest="42" Margin="4" CornerRadius="6" Color="#2E7D32" />
+                            <BoxView WidthRequest="42" HeightRequest="42" Margin="4" CornerRadius="6" Color="#2E7D32" />
+                        </FlexLayout>
+
+                        <CollectionView
+                            ItemsSource="{Binding StorageStatusItems}"
+                            SelectionMode="None">
+
+                            <CollectionView.ItemTemplate>
+                                <DataTemplate x:DataType="vm:StorageStatusItem">
+                                    <Grid
+                                        ColumnDefinitions="Auto,*,Auto"
+                                        Padding="0,7"
+                                        ColumnSpacing="10">
+
+                                        <BoxView
+                                            WidthRequest="16"
+                                            HeightRequest="16"
+                                            CornerRadius="4"
+                                            Color="{Binding ColorHex}" />
+
+                                        <Label
+                                            Grid.Column="1"
+                                            Text="{Binding Status}"
+                                            VerticalTextAlignment="Center" />
+
+                                        <Label
+                                            Grid.Column="2"
+                                            Text="{Binding Count}"
+                                            FontAttributes="Bold"
+                                            HorizontalTextAlignment="End" />
+                                    </Grid>
+                                </DataTemplate>
+                            </CollectionView.ItemTemplate>
+                        </CollectionView>
+                    </VerticalStackLayout>
+                </Border>
+            </Grid>
+
+            <!-- 最新基础资料表格 -->
+            <Border Padding="20">
+                <VerticalStackLayout Spacing="16">
+                    <Grid ColumnDefinitions="*,Auto">
+                        <Label
+                            Text="最新基础资料"
+                            FontSize="18"
+                            FontAttributes="Bold" />
+
+                        <Label
+                            Grid.Column="1"
+                            Text="仓库 · 物料 · 供应商 · 客户"
+                            TextColor="{StaticResource Gray500}" />
+                    </Grid>
+
+                    <CollectionView
+                        ItemsSource="{Binding RecentItems}"
+                        SelectionMode="None">
+
+                        <CollectionView.Header>
+                            <Grid
+                                ColumnDefinitions="*,2*,*,1.4*,0.8*"
+                                Padding="12,10"
+                                ColumnSpacing="14"
+                                BackgroundColor="{AppThemeBinding Light=#F5F5F5, Dark=#2A2A2A}">
+
+                                <Label Text="编号" FontAttributes="Bold" TextColor="{StaticResource Gray500}" />
+                                <Label Grid.Column="1" Text="名称" FontAttributes="Bold" TextColor="{StaticResource Gray500}" />
+                                <Label Grid.Column="2" Text="资料类型" FontAttributes="Bold" TextColor="{StaticResource Gray500}" />
+                                <Label Grid.Column="3" Text="分类" FontAttributes="Bold" TextColor="{StaticResource Gray500}" />
+                                <Label Grid.Column="4" Text="状态" FontAttributes="Bold" TextColor="{StaticResource Gray500}" />
+                            </Grid>
+                        </CollectionView.Header>
+
+                        <CollectionView.ItemTemplate>
+                            <DataTemplate x:DataType="vm:BasicDataRecentItem">
+                                <Grid
+                                    ColumnDefinitions="*,2*,*,1.4*,0.8*"
+                                    Padding="12,13"
+                                    ColumnSpacing="14">
+
+                                    <Label
+                                        Text="{Binding Code}"
+                                        TextColor="#1976D2"
+                                        VerticalTextAlignment="Center" />
+
+                                    <Label
+                                        Grid.Column="1"
+                                        Text="{Binding Name}"
+                                        FontAttributes="Bold"
+                                        VerticalTextAlignment="Center" />
+
+                                    <Label
+                                        Grid.Column="2"
+                                        Text="{Binding DataType}"
+                                        VerticalTextAlignment="Center" />
+
+                                    <Label
+                                        Grid.Column="3"
+                                        Text="{Binding Category}"
+                                        VerticalTextAlignment="Center" />
+
+                                    <Border
+                                        Grid.Column="4"
+                                        Padding="8,4"
+                                        BackgroundColor="#E8F5E9"
+                                        HorizontalOptions="Start"
+                                        VerticalOptions="Center">
+
+                                        <Border.StrokeShape>
+                                            <RoundRectangle CornerRadius="10" />
+                                        </Border.StrokeShape>
+
+                                        <Label
+                                            Text="{Binding Status}"
+                                            FontSize="12"
+                                            TextColor="#2E7D32" />
+                                    </Border>
+                                </Grid>
+                            </DataTemplate>
+                        </CollectionView.ItemTemplate>
+                    </CollectionView>
+                </VerticalStackLayout>
+            </Border>
+
+            <!-- 整体库位汇总 -->
+            <Border Padding="20">
+                <Grid
+                    ColumnDefinitions="*,*,*"
+                    ColumnSpacing="20">
+
+                    <VerticalStackLayout
+                        Spacing="6"
+                        HorizontalOptions="Center">
+                        <Label
+                            Text="总库位"
+                            TextColor="{StaticResource Gray500}"
+                            HorizontalTextAlignment="Center" />
+                        <Label
+                            Text="{Binding LocationCount}"
+                            FontSize="24"
+                            FontAttributes="Bold"
+                            HorizontalTextAlignment="Center" />
+                    </VerticalStackLayout>
+
+                    <VerticalStackLayout
+                        Grid.Column="1"
+                        Spacing="6"
+                        HorizontalOptions="Center">
+                        <Label
+                            Text="已使用库位"
+                            TextColor="{StaticResource Gray500}"
+                            HorizontalTextAlignment="Center" />
+                        <Label
+                            Text="{Binding UsedLocationCount}"
+                            FontSize="24"
+                            FontAttributes="Bold"
+                            TextColor="#1976D2"
+                            HorizontalTextAlignment="Center" />
+                    </VerticalStackLayout>
+
+                    <VerticalStackLayout
+                        Grid.Column="2"
+                        Spacing="6"
+                        HorizontalOptions="Center">
+                        <Label
+                            Text="空闲库位"
+                            TextColor="{StaticResource Gray500}"
+                            HorizontalTextAlignment="Center" />
+                        <Label
+                            Text="{Binding AvailableLocationCount}"
+                            FontSize="24"
+                            FontAttributes="Bold"
+                            TextColor="#2E7D32"
+                            HorizontalTextAlignment="Center" />
+                    </VerticalStackLayout>
+                </Grid>
+            </Border>
+
+        </VerticalStackLayout>
+    </ScrollView>
+</ContentView>
