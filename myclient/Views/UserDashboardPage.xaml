@@ -1,0 +1,187 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage
+    xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+    xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+    xmlns:models="clr-namespace:myclient.Models"
+    xmlns:views="clr-namespace:myclient.Views"
+    xmlns:vm="clr-namespace:myclient.ViewModels"
+    x:Class="myclient.Views.UserDashboardPage"
+    x:DataType="vm:UserDashboardViewModel"
+    Title="WMS 控制台">
+
+    <Grid ColumnDefinitions="250,*">
+
+        <!-- 左侧菜单 -->
+        <Grid
+            Grid.Column="0"
+            RowDefinitions="Auto,*,Auto"
+            Padding="16"
+            BackgroundColor="{StaticResource MidnightBlue}">
+
+            <VerticalStackLayout
+                Spacing="10"
+                HorizontalOptions="Center"
+                Margin="0,12,0,24">
+
+                <Border
+                    WidthRequest="72"
+                    HeightRequest="72"
+                    Stroke="White"
+                    StrokeThickness="2"
+                    BackgroundColor="#6D5BD0"
+                    HorizontalOptions="Center">
+
+                    <Border.GestureRecognizers>
+                        <TapGestureRecognizer
+                            Command="{Binding ShowProfileCommand}" />
+                    </Border.GestureRecognizers>
+
+                    <Border.StrokeShape>
+                        <RoundRectangle CornerRadius="36" />
+                    </Border.StrokeShape>
+
+                    <Label
+                        Text="{Binding UserInitial}"
+                        TextColor="White"
+                        FontSize="28"
+                        FontAttributes="Bold"
+                        HorizontalTextAlignment="Center"
+                        VerticalTextAlignment="Center" />
+                </Border>
+
+                <Label
+                    Text="{Binding UserName}"
+                    TextColor="White"
+                    FontSize="18"
+                    FontAttributes="Bold"
+                    HorizontalTextAlignment="Center" />
+
+                <Label
+                    Text="仓库管理员"
+                    TextColor="#CFC8EF"
+                    FontSize="13"
+                    HorizontalTextAlignment="Center" />
+            </VerticalStackLayout>
+
+            <ScrollView Grid.Row="1">
+                <VerticalStackLayout
+                    Spacing="6"
+                    BindableLayout.ItemsSource="{Binding MenuItems}">
+
+                    <BindableLayout.ItemTemplate>
+                        <DataTemplate x:DataType="models:MenuItemModel">
+                            <Button
+                                Text="{Binding Title}"
+                                Command="{Binding NavigateCommand}"
+                                CommandParameter="{Binding .}"
+                                HeightRequest="46"
+                                Padding="16,0"
+                                HorizontalOptions="Fill"
+                                BackgroundColor="Transparent"
+                                TextColor="White">
+
+                                <Button.Triggers>
+                                    <DataTrigger
+                                        TargetType="Button"
+                                        Binding="{Binding IsSelected}"
+                                        Value="True">
+
+                                        <Setter
+                                            Property="BackgroundColor"
+                                            Value="#6D5BD0" />
+
+                                        <Setter
+                                            Property="FontAttributes"
+                                            Value="Bold" />
+                                    </DataTrigger>
+                                </Button.Triggers>
+                            </Button>
+                        </DataTemplate>
+                    </BindableLayout.ItemTemplate>
+                </VerticalStackLayout>
+            </ScrollView>
+
+            <Button
+                Grid.Row="2"
+                Text="退出登录"
+                Command="{Binding LogoutCommand}"
+                HeightRequest="46"
+                Margin="0,16,0,0"
+                BackgroundColor="#D13438"
+                TextColor="White"
+                BorderColor="#D13438"
+                BorderWidth="1" />
+        </Grid>
+
+        <!-- 右侧详情 -->
+        <Grid Grid.Column="1">
+            <!-- 个人中心 -->
+            <Grid
+                IsVisible="{Binding IsUserProfilePageVisible}">
+                <views:UserProfilePage
+                    BindingContext="{Binding ProfileViewModel}" />
+            </Grid>
+
+            <!-- 实时库存 -->
+            <Grid IsVisible="{Binding IsRealTimeInventoryPageVisible}">
+                <views:RealTimeInventoryPage
+                    BindingContext="{Binding InventoryViewModel}" />
+            </Grid>
+
+            <!-- 入库作业 -->
+            <Grid IsVisible="{Binding IsInboundOperationPageVisible}">
+                <views:InboundOperationPage
+                    BindingContext="{Binding InboundOperationViewModel}" />
+            </Grid>
+
+            <!-- 出库作业 -->
+            <Grid IsVisible="{Binding IsOutboundOperationPageVisible}">
+                <views:OutboundOperationPage
+                    BindingContext="{Binding OutboundOperationViewModel}" />
+            </Grid>
+
+            <!-- 基础资料 -->
+            <Grid IsVisible="{Binding IsBasicDataPageVisible}">
+                <views:BasicDataPage
+                    BindingContext="{Binding BasicDataViewModel}" />
+            </Grid>
+
+            <!-- 报表中心 -->
+            <Grid IsVisible="{Binding IsReportCenterPageVisible}">
+                <views:ReportCenterPage
+                    BindingContext="{Binding ReportCenterViewModel}" />
+            </Grid>
+
+            <!-- 消息中心 -->
+            <Grid IsVisible="{Binding IsMessageCenterVisible}">
+                <views:MessageCenter
+                    BindingContext="{Binding MessageCenterViewModel}" />
+            </Grid>
+            <!-- 尚未建设的模块 -->
+            <VerticalStackLayout
+                IsVisible="{Binding IsWelcomeVisible}"
+                VerticalOptions="Center"
+                HorizontalOptions="Center"
+                Spacing="16">
+
+                <Label
+                    Text="{Binding SelectedModule}"
+                    FontSize="30"
+                    FontAttributes="Bold"
+                    HorizontalTextAlignment="Center" />
+
+                <Label
+                    Text="欢迎使用 WMS 仓库管理系统"
+                    FontSize="20"
+                    TextColor="{StaticResource Gray500}"
+                    HorizontalTextAlignment="Center" />
+
+                <Label
+                    Text="当前模块正在建设中"
+                    TextColor="{StaticResource Gray500}"
+                    HorizontalTextAlignment="Center" />
+            </VerticalStackLayout>
+
+        </Grid>
+    </Grid>
+</ContentPage>
