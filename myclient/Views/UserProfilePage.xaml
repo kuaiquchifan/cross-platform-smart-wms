@@ -1,0 +1,82 @@
+<ContentView
+    xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+    xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+    xmlns:vm="clr-namespace:myclient.ViewModels"
+    x:Class="myclient.Views.UserProfilePage"
+    x:DataType="vm:UserProfileViewModel">
+
+    <ScrollView>
+        <Grid
+            Padding="0,32"
+            HorizontalOptions="Fill">
+
+            <VerticalStackLayout
+                WidthRequest="680"
+                MaximumWidthRequest="680"
+                HorizontalOptions="Center"
+                Spacing="20">
+
+                <Label
+                    Text="个人信息"
+                    FontSize="28"
+                    FontAttributes="Bold" />
+
+                <Label Text="用户名" />
+                <Entry
+                    Text="{Binding UserName}"
+                    IsReadOnly="True" />
+
+                <Label Text="姓名" />
+                <Entry Text="{Binding DisplayName}" />
+
+                <Label Text="手机号码" />
+                <Entry
+                    Text="{Binding PhoneNumber}"
+                    Keyboard="Telephone" />
+
+                <Label Text="邮箱" />
+                <Entry
+                    Text="{Binding Email}"
+                    Keyboard="Email" />
+
+                <Button
+                    Text="保存个人信息"
+                    Command="{Binding SaveProfileCommand}" />
+
+                <BoxView
+                    HeightRequest="1"
+                    Margin="0,16"
+                    BackgroundColor="{StaticResource Gray200}" />
+
+                <Label
+                    Text="修改密码"
+                    FontSize="24"
+                    FontAttributes="Bold" />
+
+                <Label Text="当前密码" />
+                <Entry
+                    Text="{Binding CurrentPassword}"
+                    IsPassword="True" />
+
+                <Label Text="新密码" />
+                <Entry
+                    Text="{Binding NewPassword}"
+                    IsPassword="True" />
+
+                <Label Text="确认新密码" />
+                <Entry
+                    Text="{Binding ConfirmPassword}"
+                    IsPassword="True" />
+
+                <Button
+                    Text="修改密码"
+                    Command="{Binding ChangePasswordCommand}" />
+
+                <Label
+                    Text="{Binding StatusMessage}"
+                    TextColor="{StaticResource Gray500}" />
+
+            </VerticalStackLayout>
+        </Grid>
+    </ScrollView>
+</ContentView>
