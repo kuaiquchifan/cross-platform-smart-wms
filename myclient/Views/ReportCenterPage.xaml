@@ -1,0 +1,410 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentView
+    xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+    xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+    xmlns:vm="clr-namespace:myclient.ViewModels"
+    x:Class="myclient.Views.ReportCenterPage"
+    x:DataType="vm:ReportCenterViewModel">
+
+    <ScrollView>
+        <VerticalStackLayout
+            Padding="24"
+            Spacing="22">
+
+            <!-- 标题 -->
+            <Grid
+                ColumnDefinitions="*,Auto"
+                ColumnSpacing="16">
+
+                <VerticalStackLayout Spacing="4">
+                    <Label
+                        Text="报表中心"
+                        FontSize="28"
+                        FontAttributes="Bold" />
+
+                    <Label
+                        Text="历史数据查询、库存统计分析与仓储运营报表"
+                        TextColor="{StaticResource Gray500}" />
+                </VerticalStackLayout>
+
+                <HorizontalStackLayout
+                    Grid.Column="1"
+                    Spacing="10"
+                    VerticalOptions="Center">
+
+                    <ActivityIndicator
+                        IsVisible="{Binding IsBusy}"
+                        IsRunning="{Binding IsBusy}" />
+
+                    <Label
+                        Text="{Binding StatusMessage}"
+                        TextColor="{StaticResource Gray500}"
+                        VerticalTextAlignment="Center" />
+
+                    <Button
+                        Text="刷新报表"
+                        Command="{Binding RefreshCommand}"
+                        HeightRequest="42" />
+                </HorizontalStackLayout>
+            </Grid>
+
+            <!-- 顶部统计卡片 -->
+            <Grid
+                ColumnDefinitions="*,*,*,*,*,*"
+                ColumnSpacing="12">
+
+                <Border Padding="16" BackgroundColor="{AppThemeBinding Light=White, Dark=#202020}">
+                    <VerticalStackLayout Spacing="6">
+                        <Label Text="入库数量" TextColor="{StaticResource Gray500}" />
+                        <Label Text="{Binding InboundCount}" FontSize="26" FontAttributes="Bold" TextColor="#1976D2" />
+                        <Label Text="出入库流水" FontSize="11" TextColor="{StaticResource Gray500}" />
+                    </VerticalStackLayout>
+                </Border>
+
+                <Border Grid.Column="1" Padding="16" BackgroundColor="{AppThemeBinding Light=White, Dark=#202020}">
+                    <VerticalStackLayout Spacing="6">
+                        <Label Text="出库数量" TextColor="{StaticResource Gray500}" />
+                        <Label Text="{Binding OutboundCount}" FontSize="26" FontAttributes="Bold" TextColor="#2E7D32" />
+                        <Label Text="出入库流水" FontSize="11" TextColor="{StaticResource Gray500}" />
+                    </VerticalStackLayout>
+                </Border>
+
+                <Border Grid.Column="2" Padding="16" BackgroundColor="{AppThemeBinding Light=White, Dark=#202020}">
+                    <VerticalStackLayout Spacing="6">
+                        <Label Text="库存周转" TextColor="{StaticResource Gray500}" />
+                        <Label Text="{Binding InventoryTurnoverRate, StringFormat='{0}%'}" FontSize="26" FontAttributes="Bold" TextColor="#6D5BD0" />
+                        <Label Text="库存周转率" FontSize="11" TextColor="{StaticResource Gray500}" />
+                    </VerticalStackLayout>
+                </Border>
+
+                <Border Grid.Column="3" Padding="16" BackgroundColor="{AppThemeBinding Light=White, Dark=#202020}">
+                    <VerticalStackLayout Spacing="6">
+                        <Label Text="盘点差异" TextColor="{StaticResource Gray500}" />
+                        <Label Text="{Binding CountingDifferenceCount}" FontSize="26" FontAttributes="Bold" TextColor="#EF6C00" />
+                        <Label Text="差异物料数量" FontSize="11" TextColor="{StaticResource Gray500}" />
+                    </VerticalStackLayout>
+                </Border>
+
+                <Border Grid.Column="4" Padding="16" BackgroundColor="{AppThemeBinding Light=White, Dark=#202020}">
+                    <VerticalStackLayout Spacing="6">
+                        <Label Text="操作日志" TextColor="{StaticResource Gray500}" />
+                        <Label Text="{Binding OperationLogCount}" FontSize="26" FontAttributes="Bold" TextColor="#0097A7" />
+                        <Label Text="累计操作记录" FontSize="11" TextColor="{StaticResource Gray500}" />
+                    </VerticalStackLayout>
+                </Border>
+
+                <Border Grid.Column="5" Padding="16" BackgroundColor="{AppThemeBinding Light=White, Dark=#202020}">
+                    <VerticalStackLayout Spacing="6">
+                        <Label Text="预警数量" TextColor="{StaticResource Gray500}" />
+                        <Label Text="{Binding WarningCount}" FontSize="26" FontAttributes="Bold" TextColor="#D13438" />
+                        <Label Text="待处理预警" FontSize="11" TextColor="{StaticResource Gray500}" />
+                    </VerticalStackLayout>
+                </Border>
+            </Grid>
+
+            <!-- 历史查询 -->
+            <Border Padding="18">
+                <Grid
+                    ColumnDefinitions="Auto,190,Auto,190,*,170,Auto"
+                    ColumnSpacing="12">
+
+                    <Label
+                        Text="开始日期"
+                        VerticalTextAlignment="Center" />
+
+                    <DatePicker
+                        Grid.Column="1"
+                        Date="{Binding StartDate}"
+                        Format="yyyy-MM-dd" />
+
+                    <Label
+                        Grid.Column="2"
+                        Text="结束日期"
+                        VerticalTextAlignment="Center" />
+
+                    <DatePicker
+                        Grid.Column="3"
+                        Date="{Binding EndDate}"
+                        Format="yyyy-MM-dd" />
+
+                    <SearchBar
+                        Grid.Column="4"
+                        Placeholder="搜索操作人、操作类型或描述"
+                        Text="{Binding SearchText}" />
+
+                    <Button
+                        Grid.Column="5"
+                        Text="查询统计"
+                        Command="{Binding RefreshCommand}" />
+
+                    <Button
+                        Grid.Column="6"
+                        Text="导出报表" />
+                </Grid>
+            </Border>
+
+            <!-- 流水趋势、库存周转 -->
+            <Grid
+                ColumnDefinitions="1.4*,*"
+                ColumnSpacing="16">
+
+                <Border Padding="20">
+                    <VerticalStackLayout Spacing="16">
+
+                        <Grid ColumnDefinitions="*,Auto,Auto" ColumnSpacing="18">
+                            <Label
+                                Text="出入库流水趋势"
+                                FontSize="18"
+                                FontAttributes="Bold" />
+
+                            <HorizontalStackLayout Grid.Column="1" Spacing="6">
+                                <BoxView WidthRequest="12" HeightRequest="12" CornerRadius="3" Color="#1976D2" />
+                                <Label Text="入库" FontSize="12" />
+                            </HorizontalStackLayout>
+
+                            <HorizontalStackLayout Grid.Column="2" Spacing="6">
+                                <BoxView WidthRequest="12" HeightRequest="12" CornerRadius="3" Color="#2E7D32" />
+                                <Label Text="出库" FontSize="12" />
+                            </HorizontalStackLayout>
+                        </Grid>
+
+                        <Grid HeightRequest="240">
+                            <BoxView
+                                HeightRequest="1"
+                                VerticalOptions="End"
+                                Margin="0,0,0,30"
+                                Color="{StaticResource Gray300}" />
+
+                            <HorizontalStackLayout
+                                BindableLayout.ItemsSource="{Binding TrendItems}"
+                                Spacing="18"
+                                HorizontalOptions="Center"
+                                VerticalOptions="End">
+
+                                <BindableLayout.ItemTemplate>
+                                    <DataTemplate x:DataType="vm:InventoryFlowTrendItem">
+                                        <VerticalStackLayout
+                                            WidthRequest="64"
+                                            Spacing="5"
+                                            VerticalOptions="End">
+
+                                            <HorizontalStackLayout
+                                                Spacing="5"
+                                                VerticalOptions="End"
+                                                HorizontalOptions="Center">
+
+                                                <BoxView
+                                                    WidthRequest="20"
+                                                    HeightRequest="{Binding InboundHeight}"
+                                                    Color="#1976D2"
+                                                    CornerRadius="4"
+                                                    VerticalOptions="End" />
+
+                                                <BoxView
+                                                    WidthRequest="20"
+                                                    HeightRequest="{Binding OutboundHeight}"
+                                                    Color="#2E7D32"
+                                                    CornerRadius="4"
+                                                    VerticalOptions="End" />
+                                            </HorizontalStackLayout>
+
+                                            <Label
+                                                Text="{Binding Date}"
+                                                FontSize="11"
+                                                TextColor="{StaticResource Gray500}"
+                                                HorizontalTextAlignment="Center" />
+                                        </VerticalStackLayout>
+                                    </DataTemplate>
+                                </BindableLayout.ItemTemplate>
+                            </HorizontalStackLayout>
+                        </Grid>
+                    </VerticalStackLayout>
+                </Border>
+
+                <Border
+                    Grid.Column="1"
+                    Padding="20">
+
+                    <VerticalStackLayout Spacing="18">
+                        <Label
+                            Text="库存周转分析"
+                            FontSize="18"
+                            FontAttributes="Bold" />
+
+                        <CollectionView
+                            ItemsSource="{Binding TurnoverItems}"
+                            SelectionMode="None">
+
+                            <CollectionView.ItemTemplate>
+                                <DataTemplate x:DataType="vm:TurnoverStatisticItem">
+                                    <VerticalStackLayout
+                                        Spacing="6"
+                                        Padding="0,7">
+
+                                        <Grid ColumnDefinitions="*,Auto">
+                                            <Label Text="{Binding Category}" />
+                                            <Label
+                                                Grid.Column="1"
+                                                Text="{Binding Rate, StringFormat='{0}%'}"
+                                                FontAttributes="Bold" />
+                                        </Grid>
+
+                                        <ProgressBar
+                                            Progress="{Binding Progress}"
+                                            ProgressColor="#6D5BD0"
+                                            HeightRequest="10" />
+                                    </VerticalStackLayout>
+                                </DataTemplate>
+                            </CollectionView.ItemTemplate>
+                        </CollectionView>
+                    </VerticalStackLayout>
+                </Border>
+            </Grid>
+
+            <!-- 盘点差异报表 -->
+            <Border Padding="20">
+                <VerticalStackLayout Spacing="16">
+                    <Label
+                        Text="盘点差异报表"
+                        FontSize="18"
+                        FontAttributes="Bold" />
+
+                    <CollectionView
+                        ItemsSource="{Binding CountingDifferenceItems}"
+                        SelectionMode="None">
+
+                        <CollectionView.Header>
+                            <Grid
+                                ColumnDefinitions="1.2*,1.8*,*,*,*,*"
+                                Padding="12,10"
+                                ColumnSpacing="12"
+                                BackgroundColor="{AppThemeBinding Light=#F5F5F5, Dark=#2A2A2A}">
+
+                                <Label Text="物料编码" FontAttributes="Bold" TextColor="{StaticResource Gray500}" />
+                                <Label Grid.Column="1" Text="物料名称" FontAttributes="Bold" TextColor="{StaticResource Gray500}" />
+                                <Label Grid.Column="2" Text="账面数量" FontAttributes="Bold" TextColor="{StaticResource Gray500}" />
+                                <Label Grid.Column="3" Text="实盘数量" FontAttributes="Bold" TextColor="{StaticResource Gray500}" />
+                                <Label Grid.Column="4" Text="差异" FontAttributes="Bold" TextColor="{StaticResource Gray500}" />
+                                <Label Grid.Column="5" Text="盘点人" FontAttributes="Bold" TextColor="{StaticResource Gray500}" />
+                            </Grid>
+                        </CollectionView.Header>
+
+                        <CollectionView.ItemTemplate>
+                            <DataTemplate x:DataType="vm:CountingDifferenceItem">
+                                <Grid
+                                    ColumnDefinitions="1.2*,1.8*,*,*,*,*"
+                                    Padding="12,12"
+                                    ColumnSpacing="12">
+
+                                    <Label Text="{Binding MaterialCode}" TextColor="#1976D2" />
+                                    <Label Grid.Column="1" Text="{Binding MaterialName}" FontAttributes="Bold" />
+                                    <Label Grid.Column="2" Text="{Binding BookQuantity}" />
+                                    <Label Grid.Column="3" Text="{Binding ActualQuantity}" />
+                                    <Label Grid.Column="4" Text="{Binding Difference}" TextColor="#EF6C00" FontAttributes="Bold" />
+                                    <Label Grid.Column="5" Text="{Binding Operator}" />
+                                </Grid>
+                            </DataTemplate>
+                        </CollectionView.ItemTemplate>
+                    </CollectionView>
+                </VerticalStackLayout>
+            </Border>
+
+            <!-- 预警统计和操作日志 -->
+            <Grid
+                ColumnDefinitions="*,1.8*"
+                ColumnSpacing="16">
+
+                <Border Padding="20">
+                    <VerticalStackLayout Spacing="16">
+                        <Label
+                            Text="预警统计"
+                            FontSize="18"
+                            FontAttributes="Bold" />
+
+                        <CollectionView
+                            ItemsSource="{Binding WarningItems}"
+                            SelectionMode="None">
+
+                            <CollectionView.ItemTemplate>
+                                <DataTemplate x:DataType="vm:WarningStatisticItem">
+                                    <VerticalStackLayout
+                                        Spacing="6"
+                                        Padding="0,8">
+
+                                        <Grid ColumnDefinitions="*,Auto">
+                                            <Label Text="{Binding WarningType}" />
+                                            <Label
+                                                Grid.Column="1"
+                                                Text="{Binding Count}"
+                                                FontAttributes="Bold" />
+                                        </Grid>
+
+                                        <ProgressBar
+                                            Progress="{Binding Progress}"
+                                            ProgressColor="{Binding ColorHex}"
+                                            HeightRequest="10" />
+                                    </VerticalStackLayout>
+                                </DataTemplate>
+                            </CollectionView.ItemTemplate>
+                        </CollectionView>
+                    </VerticalStackLayout>
+                </Border>
+
+                <Border
+                    Grid.Column="1"
+                    Padding="20">
+
+                    <VerticalStackLayout Spacing="16">
+                        <Grid ColumnDefinitions="*,Auto">
+                            <Label
+                                Text="操作日志"
+                                FontSize="18"
+                                FontAttributes="Bold" />
+
+                            <Label
+                                Grid.Column="1"
+                                Text="{Binding OperationLogCount, StringFormat='记录总数：{0}'}"
+                                TextColor="{StaticResource Gray500}" />
+                        </Grid>
+
+                        <CollectionView
+                            ItemsSource="{Binding FilteredOperationLogs}"
+                            SelectionMode="None"
+                            HeightRequest="280">
+
+                            <CollectionView.Header>
+                                <Grid
+                                    ColumnDefinitions="1.2*,0.8*,*,2*"
+                                    Padding="10,8"
+                                    ColumnSpacing="12"
+                                    BackgroundColor="{AppThemeBinding Light=#F5F5F5, Dark=#2A2A2A}">
+
+                                    <Label Text="操作时间" FontAttributes="Bold" TextColor="{StaticResource Gray500}" />
+                                    <Label Grid.Column="1" Text="操作人" FontAttributes="Bold" TextColor="{StaticResource Gray500}" />
+                                    <Label Grid.Column="2" Text="操作类型" FontAttributes="Bold" TextColor="{StaticResource Gray500}" />
+                                    <Label Grid.Column="3" Text="操作内容" FontAttributes="Bold" TextColor="{StaticResource Gray500}" />
+                                </Grid>
+                            </CollectionView.Header>
+
+                            <CollectionView.ItemTemplate>
+                                <DataTemplate x:DataType="vm:OperationLogItem">
+                                    <Grid
+                                        ColumnDefinitions="1.2*,0.8*,*,2*"
+                                        Padding="10,10"
+                                        ColumnSpacing="12">
+
+                                        <Label Text="{Binding OperationTime}" FontSize="12" />
+                                        <Label Grid.Column="1" Text="{Binding Operator}" />
+                                        <Label Grid.Column="2" Text="{Binding Operation}" TextColor="#1976D2" />
+                                        <Label Grid.Column="3" Text="{Binding Description}" LineBreakMode="TailTruncation" />
+                                    </Grid>
+                                </DataTemplate>
+                            </CollectionView.ItemTemplate>
+                        </CollectionView>
+                    </VerticalStackLayout>
+                </Border>
+            </Grid>
+
+        </VerticalStackLayout>
+    </ScrollView>
+</ContentView>
