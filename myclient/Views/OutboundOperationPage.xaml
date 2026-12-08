@@ -1,0 +1,467 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentView
+    xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+    xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+    xmlns:vm="clr-namespace:myclient.ViewModels"
+    x:Class="myclient.Views.OutboundOperationPage"
+    x:DataType="vm:OutboundOperationViewModel">
+
+    <ScrollView>
+        <VerticalStackLayout
+            Padding="24"
+            Spacing="22">
+
+            <Grid
+                ColumnDefinitions="*,Auto"
+                ColumnSpacing="16">
+
+                <VerticalStackLayout Spacing="4">
+                    <Label
+                        Text="出库作业"
+                        FontSize="28"
+                        FontAttributes="Bold" />
+
+                    <Label
+                        Text="出库业务、拣货任务、路径优化及扫码复核总览"
+                        TextColor="{StaticResource Gray500}" />
+                </VerticalStackLayout>
+
+                <HorizontalStackLayout
+                    Grid.Column="1"
+                    Spacing="10"
+                    VerticalOptions="Center">
+
+                    <ActivityIndicator
+                        IsVisible="{Binding IsBusy}"
+                        IsRunning="{Binding IsBusy}" />
+
+                    <Label
+                        Text="{Binding StatusMessage}"
+                        TextColor="{StaticResource Gray500}"
+                        VerticalTextAlignment="Center" />
+
+                    <Button
+                        Text="刷新数据"
+                        Command="{Binding RefreshCommand}"
+                        HeightRequest="42" />
+                </HorizontalStackLayout>
+            </Grid>
+
+            <!-- 顶部统计卡片 -->
+            <Grid
+                ColumnDefinitions="*,*,*,*"
+                RowDefinitions="Auto,Auto"
+                ColumnSpacing="14"
+                RowSpacing="14">
+
+                <Border
+                    Padding="18"
+                    BackgroundColor="{AppThemeBinding Light=White, Dark=#202020}">
+                    <VerticalStackLayout Spacing="7">
+                        <Label
+                            Text="销售出库"
+                            TextColor="{StaticResource Gray500}" />
+                        <Label
+                            Text="{Binding SalesOutboundCount}"
+                            FontSize="28"
+                            FontAttributes="Bold"
+                            TextColor="#1976D2" />
+                        <Label
+                            Text="今日出库数量"
+                            FontSize="12"
+                            TextColor="{StaticResource Gray500}" />
+                    </VerticalStackLayout>
+                </Border>
+
+                <Border
+                    Grid.Column="1"
+                    Padding="18"
+                    BackgroundColor="{AppThemeBinding Light=White, Dark=#202020}">
+                    <VerticalStackLayout Spacing="7">
+                        <Label
+                            Text="生产领料出库"
+                            TextColor="{StaticResource Gray500}" />
+                        <Label
+                            Text="{Binding ProductionMaterialCount}"
+                            FontSize="28"
+                            FontAttributes="Bold"
+                            TextColor="#2E7D32" />
+                        <Label
+                            Text="今日领料数量"
+                            FontSize="12"
+                            TextColor="{StaticResource Gray500}" />
+                    </VerticalStackLayout>
+                </Border>
+
+                <Border
+                    Grid.Column="2"
+                    Padding="18"
+                    BackgroundColor="{AppThemeBinding Light=White, Dark=#202020}">
+                    <VerticalStackLayout Spacing="7">
+                        <Label
+                            Text="调拨出库"
+                            TextColor="{StaticResource Gray500}" />
+                        <Label
+                            Text="{Binding TransferOutboundCount}"
+                            FontSize="28"
+                            FontAttributes="Bold"
+                            TextColor="#EF6C00" />
+                        <Label
+                            Text="今日调拨数量"
+                            FontSize="12"
+                            TextColor="{StaticResource Gray500}" />
+                    </VerticalStackLayout>
+                </Border>
+
+                <Border
+                    Grid.Column="3"
+                    Padding="18"
+                    BackgroundColor="{AppThemeBinding Light=White, Dark=#202020}">
+                    <VerticalStackLayout Spacing="7">
+                        <Label
+                            Text="其他出库"
+                            TextColor="{StaticResource Gray500}" />
+                        <Label
+                            Text="{Binding OtherOutboundCount}"
+                            FontSize="28"
+                            FontAttributes="Bold"
+                            TextColor="#6D5BD0" />
+                        <Label
+                            Text="今日出库数量"
+                            FontSize="12"
+                            TextColor="{StaticResource Gray500}" />
+                    </VerticalStackLayout>
+                </Border>
+
+                <Border
+                    Grid.Row="1"
+                    Padding="18"
+                    BackgroundColor="{AppThemeBinding Light=White, Dark=#202020}">
+                    <VerticalStackLayout Spacing="7">
+                        <Label
+                            Text="拣货任务"
+                            TextColor="{StaticResource Gray500}" />
+                        <Label
+                            Text="{Binding PickingTaskCount}"
+                            FontSize="28"
+                            FontAttributes="Bold"
+                            TextColor="#0097A7" />
+                        <Label
+                            Text="等待执行拣货"
+                            FontSize="12"
+                            TextColor="{StaticResource Gray500}" />
+                    </VerticalStackLayout>
+                </Border>
+
+                <Border
+                    Grid.Row="1"
+                    Grid.Column="1"
+                    Padding="18"
+                    BackgroundColor="{AppThemeBinding Light=White, Dark=#202020}">
+                    <VerticalStackLayout Spacing="7">
+                        <Label
+                            Text="路径优化"
+                            TextColor="{StaticResource Gray500}" />
+                        <Label
+                            Text="{Binding OptimizedRouteCount}"
+                            FontSize="28"
+                            FontAttributes="Bold"
+                            TextColor="#00897B" />
+                        <Label
+                            Text="已生成优化路线"
+                            FontSize="12"
+                            TextColor="{StaticResource Gray500}" />
+                    </VerticalStackLayout>
+                </Border>
+
+                <Border
+                    Grid.Row="1"
+                    Grid.Column="2"
+                    Grid.ColumnSpan="2"
+                    Padding="18"
+                    BackgroundColor="{AppThemeBinding Light=White, Dark=#202020}">
+                    <VerticalStackLayout Spacing="7">
+                        <Label
+                            Text="扫码复核"
+                            TextColor="{StaticResource Gray500}" />
+                        <Label
+                            Text="{Binding ScanReviewCount}"
+                            FontSize="28"
+                            FontAttributes="Bold"
+                            TextColor="#D13438" />
+                        <Label
+                            Text="今日扫码复核数量"
+                            FontSize="12"
+                            TextColor="{StaticResource Gray500}" />
+                    </VerticalStackLayout>
+                </Border>
+            </Grid>
+
+            <!-- 出库趋势和类型分布 -->
+            <Grid
+                ColumnDefinitions="1.3*,*"
+                ColumnSpacing="16">
+
+                <Border Padding="20">
+                    <VerticalStackLayout Spacing="18">
+                        <Grid ColumnDefinitions="*,Auto">
+                            <Label
+                                Text="今日出库数量趋势"
+                                FontSize="18"
+                                FontAttributes="Bold" />
+
+                            <Label
+                                Grid.Column="1"
+                                Text="{Binding TotalOutboundCount, StringFormat='合计：{0}'}"
+                                FontAttributes="Bold"
+                                TextColor="#1976D2" />
+                        </Grid>
+
+                        <Grid HeightRequest="220">
+                            <BoxView
+                                HeightRequest="1"
+                                VerticalOptions="End"
+                                Margin="0,0,0,28"
+                                Color="{StaticResource Gray300}" />
+
+                            <HorizontalStackLayout
+                                BindableLayout.ItemsSource="{Binding TrendItems}"
+                                Spacing="24"
+                                HorizontalOptions="Center"
+                                VerticalOptions="End">
+
+                                <BindableLayout.ItemTemplate>
+                                    <DataTemplate x:DataType="vm:OutboundTrendItem">
+                                        <Grid
+                                            WidthRequest="56"
+                                            RowDefinitions="*,Auto,Auto"
+                                            RowSpacing="5"
+                                            VerticalOptions="End">
+
+                                            <VerticalStackLayout
+                                                VerticalOptions="End"
+                                                Spacing="5">
+
+                                                <Label
+                                                    Text="{Binding Count}"
+                                                    FontSize="12"
+                                                    FontAttributes="Bold"
+                                                    HorizontalTextAlignment="Center" />
+
+                                                <BoxView
+                                                    WidthRequest="36"
+                                                    HeightRequest="{Binding BarHeight}"
+                                                    Color="#1976D2"
+                                                    CornerRadius="5"
+                                                    HorizontalOptions="Center"
+                                                    VerticalOptions="End" />
+                                            </VerticalStackLayout>
+
+                                            <Label
+                                                Grid.Row="1"
+                                                Text="{Binding Time}"
+                                                FontSize="11"
+                                                TextColor="{StaticResource Gray500}"
+                                                HorizontalTextAlignment="Center" />
+                                        </Grid>
+                                    </DataTemplate>
+                                </BindableLayout.ItemTemplate>
+                            </HorizontalStackLayout>
+                        </Grid>
+                    </VerticalStackLayout>
+                </Border>
+
+                <Border
+                    Grid.Column="1"
+                    Padding="20">
+
+                    <VerticalStackLayout Spacing="17">
+                        <Label
+                            Text="出库类型情况"
+                            FontSize="18"
+                            FontAttributes="Bold" />
+
+                        <VerticalStackLayout Spacing="4">
+                            <Grid ColumnDefinitions="*,Auto">
+                                <Label Text="销售出库" />
+                                <Label
+                                    Grid.Column="1"
+                                    Text="{Binding SalesOutboundCount}"
+                                    FontAttributes="Bold" />
+                            </Grid>
+                            <ProgressBar
+                                Progress="{Binding SalesOutboundProgress}"
+                                ProgressColor="#1976D2"
+                                HeightRequest="10" />
+                        </VerticalStackLayout>
+
+                        <VerticalStackLayout Spacing="4">
+                            <Grid ColumnDefinitions="*,Auto">
+                                <Label Text="生产领料出库" />
+                                <Label
+                                    Grid.Column="1"
+                                    Text="{Binding ProductionMaterialCount}"
+                                    FontAttributes="Bold" />
+                            </Grid>
+                            <ProgressBar
+                                Progress="{Binding ProductionMaterialProgress}"
+                                ProgressColor="#2E7D32"
+                                HeightRequest="10" />
+                        </VerticalStackLayout>
+
+                        <VerticalStackLayout Spacing="4">
+                            <Grid ColumnDefinitions="*,Auto">
+                                <Label Text="调拨出库" />
+                                <Label
+                                    Grid.Column="1"
+                                    Text="{Binding TransferOutboundCount}"
+                                    FontAttributes="Bold" />
+                            </Grid>
+                            <ProgressBar
+                                Progress="{Binding TransferOutboundProgress}"
+                                ProgressColor="#EF6C00"
+                                HeightRequest="10" />
+                        </VerticalStackLayout>
+
+                        <VerticalStackLayout Spacing="4">
+                            <Grid ColumnDefinitions="*,Auto">
+                                <Label Text="其他出库" />
+                                <Label
+                                    Grid.Column="1"
+                                    Text="{Binding OtherOutboundCount}"
+                                    FontAttributes="Bold" />
+                            </Grid>
+                            <ProgressBar
+                                Progress="{Binding OtherOutboundProgress}"
+                                ProgressColor="#6D5BD0"
+                                HeightRequest="10" />
+                        </VerticalStackLayout>
+                    </VerticalStackLayout>
+                </Border>
+            </Grid>
+
+            <!-- 出库任务状态 -->
+            <Border Padding="20">
+                <VerticalStackLayout Spacing="18">
+                    <Grid ColumnDefinitions="*,Auto">
+                        <Label
+                            Text="出库作业状态"
+                            FontSize="18"
+                            FontAttributes="Bold" />
+
+                        <Label
+                            Grid.Column="1"
+                            Text="{Binding TotalTaskCount, StringFormat='任务总数：{0}'}"
+                            TextColor="{StaticResource Gray500}" />
+                    </Grid>
+
+                    <Grid
+                        ColumnDefinitions="*,*,*"
+                        ColumnSpacing="28">
+
+                        <VerticalStackLayout Spacing="8">
+                            <Grid ColumnDefinitions="*,Auto">
+                                <Label Text="待拣货" />
+                                <Label
+                                    Grid.Column="1"
+                                    Text="{Binding WaitingPickingCount}"
+                                    FontAttributes="Bold" />
+                            </Grid>
+                            <ProgressBar
+                                Progress="{Binding WaitingPickingProgress}"
+                                ProgressColor="#F9A825"
+                                HeightRequest="12" />
+                        </VerticalStackLayout>
+
+                        <VerticalStackLayout
+                            Grid.Column="1"
+                            Spacing="8">
+                            <Grid ColumnDefinitions="*,Auto">
+                                <Label Text="待扫码复核" />
+                                <Label
+                                    Grid.Column="1"
+                                    Text="{Binding WaitingReviewCount}"
+                                    FontAttributes="Bold" />
+                            </Grid>
+                            <ProgressBar
+                                Progress="{Binding WaitingReviewProgress}"
+                                ProgressColor="#1976D2"
+                                HeightRequest="12" />
+                        </VerticalStackLayout>
+
+                        <VerticalStackLayout
+                            Grid.Column="2"
+                            Spacing="8">
+                            <Grid ColumnDefinitions="*,Auto">
+                                <Label Text="已完成" />
+                                <Label
+                                    Grid.Column="1"
+                                    Text="{Binding CompletedCount}"
+                                    FontAttributes="Bold" />
+                            </Grid>
+                            <ProgressBar
+                                Progress="{Binding CompletedProgress}"
+                                ProgressColor="#2E7D32"
+                                HeightRequest="12" />
+                        </VerticalStackLayout>
+                    </Grid>
+                </VerticalStackLayout>
+            </Border>
+
+            <!-- 作业效率 -->
+            <Border Padding="20">
+                <Grid
+                    ColumnDefinitions="*,*,*"
+                    ColumnSpacing="20">
+
+                    <VerticalStackLayout
+                        Spacing="5"
+                        HorizontalOptions="Center">
+                        <Label
+                            Text="拣货任务"
+                            TextColor="{StaticResource Gray500}"
+                            HorizontalTextAlignment="Center" />
+                        <Label
+                            Text="{Binding PickingTaskCount}"
+                            FontSize="24"
+                            FontAttributes="Bold"
+                            HorizontalTextAlignment="Center" />
+                    </VerticalStackLayout>
+
+                    <VerticalStackLayout
+                        Grid.Column="1"
+                        Spacing="5"
+                        HorizontalOptions="Center">
+                        <Label
+                            Text="路径优化"
+                            TextColor="{StaticResource Gray500}"
+                            HorizontalTextAlignment="Center" />
+                        <Label
+                            Text="{Binding OptimizedRouteCount}"
+                            FontSize="24"
+                            FontAttributes="Bold"
+                            TextColor="#00897B"
+                            HorizontalTextAlignment="Center" />
+                    </VerticalStackLayout>
+
+                    <VerticalStackLayout
+                        Grid.Column="2"
+                        Spacing="5"
+                        HorizontalOptions="Center">
+                        <Label
+                            Text="扫码复核"
+                            TextColor="{StaticResource Gray500}"
+                            HorizontalTextAlignment="Center" />
+                        <Label
+                            Text="{Binding ScanReviewCount}"
+                            FontSize="24"
+                            FontAttributes="Bold"
+                            TextColor="#D13438"
+                            HorizontalTextAlignment="Center" />
+                    </VerticalStackLayout>
+                </Grid>
+            </Border>
+
+        </VerticalStackLayout>
+    </ScrollView>
+</ContentView>
