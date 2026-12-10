@@ -32,7 +32,7 @@ project.fragment.lock.json
 *.VC.db
 *.VC.VC.opendb
 *.sln
-
+*.http
 # JetBrains Rider
 .idea/
 *.DotSettings.user
@@ -111,3 +111,4 @@ $RECYCLE.BIN/
 *.orig
 *.swp
 *~
+*/Migrations
